@@ -1,9 +1,9 @@
 #ifndef MLL_PENDAFTARAN
 #define MLL_PENDAFTARAN
 
-#include "global.h"
-#include "peserta.h"
-#include "kursus.h"
+// #include "global.h"
+// #include "peserta.h"
+// #include "kursus.h"
 
 // Struktur elemen relasi
 struct elmRelasi

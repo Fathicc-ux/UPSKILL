@@ -1,7 +1,7 @@
 #ifndef KURSUS
 #define KURSUS
 
-#include "global.h"
+// #include "global.h"
 
 struct elmKursus
 {
@@ -24,9 +24,7 @@ struct BSTKursus
 // Operasi ADT Kursus
 bool isEmpty(BSTKursus tree);
 void createBST(BSTKursus &tree);
-addressKursus alokasiKursus(string id, string nama,
-                            string kategori, int durasi,
-                            int kuota);
+addressKursus alokasiKursus(string id, string nama, string kategori, int durasi, int kuota);
 void dealokasiKursus(addressKursus &K);
 
 void insertKursus(BSTKursus &tree, addressKursus K);
