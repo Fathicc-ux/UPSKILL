@@ -1,1 +1,116 @@
+#include <iostream>
 #include "peserta.h"
+using namespace std;
+
+void createBST(address_peserta &root){
+    root = NULL;
+}
+address_peserta alokasiPeserta(infotype_peserta X){
+    address_peserta P = new node_peserta;
+    P->info = X;
+    P->left = NULL;
+    P->right = NULL;
+
+    return P;
+}
+void dealokasiPeserta(address_peserta &P){
+    delete P;
+    P = NULL;
+}
+void tambahPeserta(address_peserta &root, infotype_peserta X){
+    if (root == NULL){
+        root = alokasiPeserta(X);
+    }else if(X.id_Peserta < root->info.id_Peserta){
+        tambahPeserta(root->left, X);
+    }else if (X.id_Peserta > root->info.id_Peserta){
+        tambahPeserta(root->right,X);
+    }else{
+        cout<<"Peserta Sudah Terdaftar!"<<endl;
+    }
+}
+void tampilPeserta(address_peserta root){
+    if(root != NULL){
+        tampilPeserta(root->left);
+        cout<<"ID Peserta: "<<root->info.id_Peserta<<endl;
+        cout<<"Nama: "<<root->info.nama<<endl;
+        cout<<"Prodi: "<<root->info.prodi<<endl;
+        tampilPeserta(root->right);
+    }
+}
+void cariPeserta(address_peserta root, string cari, string jenis){
+    if(root != NULL){
+        if(jenis == "ID"){
+            if(root->info.id_Peserta == cari){
+                cout<<"ID Peserta: "<<root->info.id_Peserta<<endl;
+                cout<<"Nama: "<<root->info.nama<<endl;
+                cout<<"Prodi: "<<root->info.prodi<<endl;
+            }else if(cari < root->info.id_Peserta){
+                cariPeserta(root->left, cari, jenis);
+            }else{
+                cariPeserta(root->right, cari, jenis);
+            }
+        }else if (jenis == "Nama"){
+            if(root->info.id_Peserta == cari){
+                cout<<"ID Peserta: "<<root->info.id_Peserta<<endl;
+                cout<<"Nama: "<<root->info.nama<<endl;
+                cout<<"Prodi: "<<root->info.prodi<<endl;
+            }
+            cariPeserta(root->left, cari, jenis);
+            cariPeserta(root->right, cari, jenis);
+        }
+    }
+}
+void ubahPeserta(address_peserta root, string idPeserta, infotype_peserta newData){
+    if(root != NULL){
+        if(idPeserta == root->info.id_Peserta){
+            root->info.nama = newData.nama;
+            root->info.email = newData.email;
+            root->info.prodi = newData.prodi;
+            root->info.username = newData.username;
+
+            cout<<"Data berhasil di ubah!"<<endl;
+        }
+        else if(idPeserta < root->info.id_Peserta){
+            ubahPeserta(root->left, idPeserta, newData);
+        }else{
+            ubahPeserta(root->right, idPeserta, newData);
+        }
+    }else{
+        cout<<"Data tidak ditemukan!"<<endl;
+    }
+}
+void hapusPeserta(address_peserta &root, string idPeserta){
+    address_peserta P;
+    if(root == NULL){
+        cout<<"Peserta tidak ditemukan!"<<endl;
+    }else if (idPeserta < root->info.id_Peserta){
+        hapusPeserta(root->left, idPeserta);
+    }else if (idPeserta > root->right, idPeserta){
+        hapusPeserta(root->right, idPeserta);
+    }else{
+        P = root;
+        if (P->left == NULL){
+            root = P->right;
+            dealokasiPeserta(P);
+    }else if (P->right == NULL){
+        root = P->left;
+        dealokasiPeserta(P);
+    }else{
+        address_peserta ganti = P->right;
+        address_peserta gantiParent = P;
+        while (ganti->left != NULL){
+            gantiParent = ganti;
+            ganti = ganti->left;
+            } 
+            P->info = ganti->info;
+            if (gantiParent == P){
+                P->right = ganti->right;
+            }else {
+                gantiParent->left = ganti->right;
+            }
+            dealokasiPeserta(ganti);
+        }
+        cout<<"Data peserta berhasil dihapus!" << endl;
+    }
+}
+int hitungJumlahPeserta(address_peserta root);

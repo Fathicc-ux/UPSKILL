@@ -30,7 +30,7 @@ address_peserta alokasiPeserta(infotype_peserta X);
 void dealokasiPeserta(address_peserta &P);
 void tambahPeserta(address_peserta &root, infotype_peserta X);
 void tampilPeserta(address_peserta root);
-address_peserta cariPeserta(address_peserta root, string idPeserta, string namaPeserta);
+void cariPeserta(address_peserta root, string cari, string jenis);
 void ubahPeserta(address_peserta root, string idPeserta, infotype_peserta newData);
 void hapusPeserta(address_peserta &root, string idPeserta);
 int hitungJumlahPeserta(address_peserta root);
