@@ -51,7 +51,7 @@ void cariPeserta(address_peserta root, string cari, string jenis){
             }
         }else if (jenis == "Nama"){
             if(root->info.id_Peserta == cari){
-                cout<<"ID Peserta: "<<root->info.id_Peserta<<endl;
+                cout<<"ID Peserta: "<<root->info.nama<<endl;
                 cout<<"Nama: "<<root->info.nama<<endl;
                 cout<<"Prodi: "<<root->info.prodi<<endl;
             }
@@ -85,7 +85,7 @@ void hapusPeserta(address_peserta &root, string idPeserta){
         cout<<"Peserta tidak ditemukan!"<<endl;
     }else if (idPeserta < root->info.id_Peserta){
         hapusPeserta(root->left, idPeserta);
-    }else if (idPeserta > root->right, idPeserta){
+    }else if (idPeserta > root->info.id_Peserta){
         hapusPeserta(root->right, idPeserta);
     }else{
         P = root;
@@ -114,5 +114,11 @@ void hapusPeserta(address_peserta &root, string idPeserta){
     }
 }
 int hitungJumlahPeserta(address_peserta root){
-    
+    int jumlah;
+    if(root == NULL){
+        jumlah = 0;
+    }else {
+        jumlah = 1 + hitungJumlahPeserta(root->left) + hitungJumlahPeserta(root->right);
+    }
+    return jumlah;
 }

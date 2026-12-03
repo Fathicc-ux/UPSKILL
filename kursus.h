@@ -23,11 +23,11 @@ struct node_kursus{
 void createBST(address_kursus &root);
 address_kursus alokasiKursus(infotype_kursus X);
 void dealokasiKursus(address_kursus &P);
-
-void insertKursus(BSTKursus &tree, addressKursus K);
-addressKursus searchKursus(BSTKursus tree, string id);
-void deleteKursus(BSTKursus &tree, string id);
-void updateKursus(BSTKursus &tree, string id);
-void viewKursus(BSTKursus tree);
-
+void tambahKursus(address_kursus &root, infotype_kursus X);
+void tampilKursus(address_kursus root);
+address_kursus cariKursus(address_kursus root, string idKursus);
+void ubahKursus(address_kursus root, string idKursus, infotype_kursus newData);
+void hapusKursus(address_kursus &root, string idKursus);
+void tampilKategori(address_kursus root, string kategori);
+int hitungJumlahKursus(address_kursus root)
 #endif
