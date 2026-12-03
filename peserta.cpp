@@ -113,4 +113,6 @@ void hapusPeserta(address_peserta &root, string idPeserta){
         cout<<"Data peserta berhasil dihapus!" << endl;
     }
 }
-int hitungJumlahPeserta(address_peserta root);
+int hitungJumlahPeserta(address_peserta root){
+    
+}
