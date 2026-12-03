@@ -10,7 +10,7 @@ address_peserta alokasiPeserta(infotype_peserta X){
     P->info = X;
     P->left = NULL;
     P->right = NULL;
-
+    P->firstPendaftaran = NULL;
     return P;
 }
 void dealokasiPeserta(address_peserta &P){

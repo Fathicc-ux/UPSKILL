@@ -10,7 +10,7 @@ address_kursus alokasiKursus(infotype_kursus X){
     P->info = X;
     P->left = NULL;
     P->right = NULL;
-
+    P->firstPendaftaran = NULL;
     return P;
 }
 void dealokasiKursus(address_kursus &P){
@@ -127,4 +127,3 @@ int hitungJumlahKursus(address_kursus root){
     }
     return jumlah;
 }
-#endif

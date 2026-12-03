@@ -13,9 +13,12 @@ struct kursus{
 typedef kursus infotype_kursus;
 struct node_kursus;
 typedef node_kursus* address_kursus;
+struct node_pendaftaran;
+typedef node_pendaftaran* address_pendaftaran;
 struct node_kursus{
     infotype_kursus info;
     address_kursus left, right;
+    address_pendaftaran firstPendaftaran;
 };
 
 // Operasi ADT Kursus
@@ -29,5 +32,5 @@ address_kursus cariKursus(address_kursus root, string idKursus);
 void ubahKursus(address_kursus root, string idKursus, infotype_kursus newData);
 void hapusKursus(address_kursus &root, string idKursus);
 void tampilKategori(address_kursus root, string kategori);
-int hitungJumlahKursus(address_kursus root)
+int hitungJumlahKursus(address_kursus root);
 #endif
