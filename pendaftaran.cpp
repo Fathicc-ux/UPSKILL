@@ -119,7 +119,7 @@ bool cekPendaftaran(address_peserta rootPeserta, string idPeserta, string idKurs
         R = P->firstPendaftaran;
         while (R != NULL && ketemu == false){
             if(R->info.idPeserta == idPeserta && R->info.idKursus == idKursus){
-                ketemu = true
+                ketemu = true;
             }else{
                 R = R->nextPeserta;
             }
@@ -139,12 +139,11 @@ void cariPendaftaran(address_peserta rootPeserta, string key, string jenis){
         }
 
         R = rootPeserta->firstPendaftaran;
-
         while (R != NULL) {
             if (jenis == "peserta") {
                 if (R->info.idPeserta == key) {
                     cout << "ID Peserta     : " << R->info.idPeserta << endl;
-                    cout << "ID Kursus      : " << R->info.idKursus << endl;
+                      cout << "ID Kursus      : " << R->info.idKursus << endl;
                     cout << "Tanggal daftar : " << R->info.tanggalDaftar << endl;
                     cout << "Status daftar        : " << R->info.statusDaftar << endl;
                     cout << "-----------------------------" << endl;
@@ -160,10 +159,8 @@ void cariPendaftaran(address_peserta rootPeserta, string key, string jenis){
                     ketemu = true;
                 }
             }
-
             R = R->nextPeserta;
         }
-
         if (rootPeserta->right != NULL) {
             cariPendaftaran(rootPeserta->right, key, jenis);
         }
@@ -196,7 +193,6 @@ void batalPendaftaran(address_peserta rootPeserta, address_kursus rootKursus, st
     } else {
         R = P->firstPendaftaran;
         prev = NULL;
-
         while (R != NULL &&
                !(R->info.idPeserta == idPeserta &&
                  R->info.idKursus == idKursus)) {
@@ -213,12 +209,10 @@ void batalPendaftaran(address_peserta rootPeserta, address_kursus rootKursus, st
             }
             address_pendaftaran Q = K->firstPendaftaran;
             address_pendaftaran prevK = NULL;
-
             while (Q != NULL && Q != R) {
                 prevK = Q;
                 Q = Q->nextKursus;
             }
-
             if (Q != NULL) {
                 if (prevK == NULL) {
                     K->firstPendaftaran = Q->nextKursus;
@@ -226,9 +220,7 @@ void batalPendaftaran(address_peserta rootPeserta, address_kursus rootKursus, st
                     prevK->nextKursus = Q->nextKursus;
                 }
             }
-
             dealokasiPendaftaran(R);
-
             cout << "Pendaftaran berhasil dibatalkan!" << endl;
         }
     }
