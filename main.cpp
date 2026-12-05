@@ -32,100 +32,100 @@ int main() {
 
         if (pilihan == 1) {
 
-    int pilihanPeserta;
+            int pilihanPeserta;
 
-    do {
-        cout << "\n";
-        cout << "==================================" << endl;
-        cout << "         KELOLA PESERTA           " << endl;
-        cout << "==================================" << endl;
-        cout << "1. Tambah Peserta" << endl;
-        cout << "2. Tampilkan Peserta" << endl;
-        cout << "3. Cari Peserta" << endl;
-        cout << "4. Ubah Peserta" << endl;
-        cout << "5. Hapus Peserta" << endl;
-        cout << "6. Kembali" << endl;
-        cout << "==================================" << endl;
-        cout << "Pilih menu: ";
-        cin >> pilihanPeserta;
+            do {
+                cout << "\n";
+                cout << "==================================" << endl;
+                cout << "         KELOLA PESERTA           " << endl;
+                cout << "==================================" << endl;
+                cout << "1. Tambah Peserta" << endl;
+                cout << "2. Tampilkan Peserta" << endl;
+                cout << "3. Cari Peserta" << endl;
+                cout << "4. Ubah Peserta" << endl;
+                cout << "5. Hapus Peserta" << endl;
+                cout << "6. Kembali" << endl;
+                cout << "==================================" << endl;
+                cout << "Pilih menu: ";
+                cin >> pilihanPeserta;
 
-        if (pilihanPeserta == 1) {
-            infotype_peserta X;
-            cout << "\n=== TAMBAH PESERTA ===" << endl;
+                if (pilihanPeserta == 1) {
+                    infotype_peserta X;
+                    cout << "\n=== TAMBAH PESERTA ===" << endl;
 
-            cout << "ID Peserta : ";
-            cin >> X.id_Peserta;
+                    cout << "ID Peserta : ";
+                    cin >> X.id_Peserta;
 
-            cout << "Nama       : ";
-            cin.ignore();
-            getline(cin, X.nama);
+                    cout << "Nama       : ";
+                    cin.ignore();
+                    getline(cin, X.nama);
 
-            cout << "Username   : ";
-            cin >> X.username;
+                    cout << "Username   : ";
+                    cin >> X.username;
 
-            cout << "Email      : ";
-            cin >> X.email;
+                    cout << "Email      : ";
+                    cin >> X.email;
 
-            cout << "Prodi      : ";
-            cin >> X.prodi;
-            tambahPeserta(rootPeserta, X);
-        }else if (pilihanPeserta == 2) {
-            cout << "\n=== TAMPILKAN PESERTA ===" << endl;
-            if (rootPeserta == NULL){
-                cout<<"Belum ada peserta"<<endl;
-            }else{
-            tampilPeserta(rootPeserta);
-            }
-        }else if (pilihanPeserta == 3) {
-            cout << "\n=== CARI PESERTA ===" << endl;
+                    cout << "Prodi      : ";
+                    cin >> X.prodi;
+                    tambahPeserta(rootPeserta, X);
+                }else if (pilihanPeserta == 2) {
+                    cout << "\n=== TAMPILKAN PESERTA ===" << endl;
+                    if (rootPeserta == NULL){
+                        cout<<"Belum ada peserta"<<endl;
+                    }else{
+                    tampilPeserta(rootPeserta);
+                    }
+                }else if (pilihanPeserta == 3) {
+                    cout << "\n=== CARI PESERTA ===" << endl;
 
-            string cari, jenis;
-            bool ketemu = false;
+                    string cari, jenis;
+                    bool ketemu = false;
 
-            cout << "Cari berdasarkan (ID/Nama): ";
-            cin >> jenis;
-            cout << "Masukkan kata kunci: ";
-            cin.ignore();
-            getline(cin, cari);
+                    cout << "Cari berdasarkan (ID/Nama): ";
+                    cin >> jenis;
+                    cout << "Masukkan kata kunci: ";
+                    cin.ignore();
+                    getline(cin, cari);
 
-            cariPeserta(rootPeserta, cari, jenis, ketemu);
-            if(ketemu == false){
-                cout << "Peserta tidak ditemukan." << endl;
-            }
-        }else if (pilihanPeserta == 4) {
-            cout << "\n=== UBAH PESERTA ===" << endl;
-            string idPeserta;
-            infotype_peserta newData;
-            cout << "Masukkan ID Peserta: ";
-            cin >> idPeserta;
+                    cariPeserta(rootPeserta, cari, jenis, ketemu);
+                    if(ketemu == false){
+                        cout << "Peserta tidak ditemukan." << endl;
+                    }
+                }else if (pilihanPeserta == 4) {
+                    cout << "\n=== UBAH PESERTA ===" << endl;
+                    string idPeserta;
+                    infotype_peserta newData;
+                    cout << "Masukkan ID Peserta: ";
+                    cin >> idPeserta;
 
-            cout << "\nMasukkan Data Baru" << endl;
+                    cout << "\nMasukkan Data Baru" << endl;
 
-            cout << "Nama     : ";
-            cin.ignore();
-            getline(cin, newData.nama);
+                    cout << "Nama     : ";
+                    cin.ignore();
+                    getline(cin, newData.nama);
 
-            cout << "Username : ";
-            cin >> newData.username;
+                    cout << "Username : ";
+                    cin >> newData.username;
 
-            cout << "Email    : ";
-            cin >> newData.email;
+                    cout << "Email    : ";
+                    cin >> newData.email;
 
-            cout << "Prodi    : ";
-            cin >> newData.prodi;
-            ubahPeserta(rootPeserta, idPeserta, newData);
-        }else if (pilihanPeserta == 5) {
-            cout << "\n=== HAPUS PESERTA ===" << endl;
-            string idPeserta;
-            cout << "Masukkan ID Peserta: ";
-            cin >> idPeserta;
-            hapusPeserta(rootPeserta, idPeserta);
-        }else if (pilihanPeserta == 6) {
-            cout << "\nKembali ke Menu Utama..." << endl;
-        }else {
-            cout << "\nPilihan tidak tersedia!" << endl;
-        }
-         }while (pilihanPeserta != 6);
+                    cout << "Prodi    : ";
+                    cin >> newData.prodi;
+                    ubahPeserta(rootPeserta, idPeserta, newData);
+                }else if (pilihanPeserta == 5) {
+                    cout << "\n=== HAPUS PESERTA ===" << endl;
+                    string idPeserta;
+                    cout << "Masukkan ID Peserta: ";
+                    cin >> idPeserta;
+                    hapusPeserta(rootPeserta, idPeserta);
+                }else if (pilihanPeserta == 6) {
+                    cout << "\nKembali ke Menu Utama..." << endl;
+                }else {
+                    cout << "\nPilihan tidak tersedia!" << endl;
+                }
+            }while (pilihanPeserta != 6);
     
         }else if (pilihan == 2){
             int pilihanKursus;
@@ -223,23 +223,89 @@ int main() {
                 }else if (pilihanKursus == 6) {
                     cout << "\n=== TAMPILKAN BERDASARKAN KATEGORI ===" << endl;
                     string kategori;
+                    bool ketemu = false;
                     cout << "Masukkan Kategori: ";
                     cin.ignore();
                     getline(cin, kategori);
-                    if (rootKursus == NULL) {
-                        cout << "Belum ada kursus." << endl;
-                    } else {
-                        tampilKategori(rootKursus, kategori);
+                    tampilKategori(rootKursus, kategori, ketemu);
+                    if (ketemu == false) {
+                        cout << "Kategori tidak tersedia." << endl;
                     }
                 }else if (pilihanKursus != 7) {
                     cout << "Pilihan tidak valid!" << endl;
                 }
             }while (pilihanKursus != 7);
-            
+
         }else if (pilihan == 3) {
-            cout << "KELOLA PENDAFTARAN" << endl;
-        } 
-        else if (pilihan == 4) {
+            int pilihanPendaftaran;
+            do {
+                cout << "\n=== KELOLA PENDAFTARAN ===" << endl;
+                cout << "1. Tambah Pendaftaran" << endl;
+                cout << "2. Tampilkan Pendaftaran" << endl;
+                cout << "3. Cari Pendaftaran" << endl;
+                cout << "4. Batalkan Pendaftaran" << endl;
+                cout << "5. Kembali" << endl;
+                cout << "Pilihan: ";
+                cin >> pilihanPendaftaran;
+
+                if (pilihanPendaftaran == 1) {
+                    infotype_pendaftaran X;
+
+                    cout << "\n=== TAMBAH PENDAFTARAN ===" << endl;
+                    cout << "ID Peserta       : ";
+                    cin >> X.idPeserta;
+
+                    cout << "ID Kursus        : ";
+                    cin >> X.idKursus;
+
+                    cout << "Tanggal Daftar   : ";
+                    cin >> X.tanggalDaftar;
+
+                    cout << "Status Pendaftaran: ";
+                    cin >> X.statusDaftar;
+                    tambahPendaftaran(rootPeserta, rootKursus, X);
+                }
+                else if (pilihanPendaftaran == 2) {
+                    cout << "\n=== TAMPILKAN PENDAFTARAN ===" << endl;
+                    if (rootPeserta == NULL) {
+                        cout << "Belum ada data peserta." << endl;
+                    } else {
+                        tampilPendaftaran(rootPeserta);
+                    }
+                }
+                else if (pilihanPendaftaran == 3) {
+                    cout << "\n=== CARI PENDAFTARAN ===" << endl;
+                    string jenis, key;
+
+                    cout << "Cari berdasarkan (peserta/kursus): ";
+                    cin >> jenis;
+
+                    cout << "Masukkan ID: ";
+                    cin >> key;
+                    if (rootPeserta == NULL) {
+                        cout << "Data peserta belum tersedia!" << endl;
+                    } else {
+                        cariPendaftaran(rootPeserta, key, jenis);
+                    }
+                }
+                else if (pilihanPendaftaran == 4) {
+                    cout << "\n=== BATALKAN PENDAFTARAN ===" << endl;
+                    string idPeserta, idKursus;
+                    cout << "ID Peserta : ";
+                    cin >> idPeserta;
+
+                    cout << "ID Kursus  : ";
+                    cin >> idKursus;
+
+                    batalPendaftaran(rootPeserta, rootKursus, idPeserta, idKursus);
+                }
+                else if (pilihanPendaftaran != 5) {
+                    cout << "Pilihan tidak valid!" << endl;
+                }
+
+            }while (pilihanPendaftaran != 5);
+
+        }else if (pilihan == 4) {
             cout << "INFORMASI" << endl;
         } 
         else if (pilihan == 5) {

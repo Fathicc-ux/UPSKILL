@@ -1,0 +1,5 @@
+K001|Struktur Data|Pemrograman|16|30
+K002|Basis Data|Basis Data|14|30
+K003|Algoritma Pemrograman|Pemrograman|16|35
+K004|Kalkulus|Matematika|12|25
+K005|Desain Grafis|Desain|10|25

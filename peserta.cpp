@@ -1,5 +1,6 @@
 #include <iostream>
 #include "peserta.h"
+#include <fstream>
 using namespace std;
 
 void createBST(address_peserta &root){
@@ -122,4 +123,19 @@ int hitungJumlahPeserta(address_peserta root){
         jumlah = 1 + hitungJumlahPeserta(root->left) + hitungJumlahPeserta(root->right);
     }
     return jumlah;
+}
+void dataPeserta(address_peserta &root){
+    ifstream file("peserta.txt");
+    if(file.is_open()){
+        cout << "File berhasil dibuka!" << endl;
+        file.close();
+    }else{
+        cout << "File gagal dibuka!" << endl;
+    }
+        }
+        file.close();
+        cout << " data peserta berhasil dimuat!" <<jumlah << endl;
+    }else{
+        cout << "File peserta.txt tidak ditemukan!" << endl;
+    }
 }

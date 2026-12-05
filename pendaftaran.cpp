@@ -19,36 +19,39 @@ void tambahPendaftaran(address_peserta rootPeserta, address_kursus rootKursus, i
     address_kursus K;
     address_pendaftaran R;
 
-    P = rootPeserta;
-    while(P != NULL && P->info.id_Peserta != X.idPeserta){
-        if(X.idPeserta < P->info.id_Peserta){
-            P = P->left;
-        }else{
-            P = P->right;
-        }
+    if(cekPeserta(rootPeserta, X.idPeserta) == false){
+        cout << "Peserta tidak ditemukan!" << endl;
     }
-    K = rootKursus;
-    while(K != NULL && K->info.id_Kursus != X.idKursus){
-        if(X.idKursus < K->info.id_Kursus){
-            K = K->left;
-        }else{
-            K = K->right;
-        }
+    else if(cekKursus(rootKursus, X.idKursus) == false){
+        cout << "Kursus tidak ditemukan!" << endl;
     }
-    if (P == NULL){
-        cout<<"Peserta tidak ditemukan"<<endl;
-    }else if (K == NULL){
-        cout<<"Kursus tidak ditemukan"<<endl;
-    }else if(cekPendaftaran(P, X.idPeserta, X.idKursus)){
-        cout<<"Peserta sudah terdaftar"<<endl;
-    }else{
+    else if(cekPendaftaran(rootPeserta, X.idPeserta, X.idKursus) == true){
+        cout << "Peserta sudah terdaftar!" << endl;
+    }
+    else{
+        P = rootPeserta;
+        while(P != NULL && P->info.id_Peserta != X.idPeserta){
+            if(X.idPeserta < P->info.id_Peserta){
+                P = P->left;
+            }else{
+                P = P->right;
+            }
+        }
+        K = rootKursus;
+        while(K != NULL && K->info.id_Kursus != X.idKursus){
+            if(X.idKursus < K->info.id_Kursus){
+                K = K->left;
+            }else{
+                K = K->right;
+            }
+        }
         R = alokasiPendaftaran(X);
         R->nextPeserta = P->firstPendaftaran;
         P->firstPendaftaran = R;
         R->nextKursus = K->firstPendaftaran;
         K->firstPendaftaran = R;
 
-        cout<<"Pendaftaran berhasil ditambahkan"<<endl;
+        cout << "Pendaftaran berhasil ditambahkan!" << endl;
     }
 }
 void tampilPendaftaran(address_peserta rootPeserta){

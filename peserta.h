@@ -33,4 +33,5 @@ void cariPeserta(address_peserta root, string cari, string jenis, bool &ketemu);
 void ubahPeserta(address_peserta root, string idPeserta, infotype_peserta newData);
 void hapusPeserta(address_peserta &root, string idPeserta);
 int hitungJumlahPeserta(address_peserta root);
+void dataPeserta(address_peserta &root);
 #endif

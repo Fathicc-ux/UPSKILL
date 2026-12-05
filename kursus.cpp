@@ -105,7 +105,7 @@ void hapusKursus(address_kursus &root, string idKursus){
         cout<<"Data Kursus berhasil dihapus!" << endl;
     }
 }
-void tampilKategori(address_kursus root, string kategori){
+void tampilKategori(address_kursus root, string kategori, bool &ketemu){
     if(root != NULL){
         if (root->info.kategori == kategori){
         cout<<"ID Kursus: "<<root->info.id_Kursus<<endl;
@@ -113,9 +113,10 @@ void tampilKategori(address_kursus root, string kategori){
         cout<<"Kategori Kursus: "<<root->info.kategori<<endl;
         cout<<"Durasi Kursus: "<<root->info.durasi<<endl;
         cout<<"Kuota Kursus: "<<root->info.kuota<<endl;
+        ketemu = true;
         }
-        tampilKategori(root->left, kategori);
-        tampilKategori(root->right, kategori);
+        tampilKategori(root->left, kategori, ketemu);
+        tampilKategori(root->right, kategori, ketemu);
     }
 }
 int hitungJumlahKursus(address_kursus root){
