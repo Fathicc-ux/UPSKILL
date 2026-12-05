@@ -31,12 +31,12 @@ void tambahKursus(address_kursus &root, infotype_kursus X){
 void tampilKursus(address_kursus root){
     if (root != NULL){
         tampilKursus(root->left);
-        cout<<"ID Kursus: "<<root->info.id_Kursus<<endl;
-        cout<<"nama_Kursus Kursus: "<<root->info.nama_Kursus<<endl;
-        cout<<"Kategori Kursus: "<<root->info.kategori<<endl;
-        cout<<"Durasi Kursus: "<<root->info.durasi<<endl;
-        cout<<"Kuota Kursus: "<<root->info.kuota<<endl;
-
+        cout << "ID Kursus: " << root->info.id_Kursus << endl;
+        cout << "Nama Kursus: " << root->info.nama_Kursus << endl;
+        cout << "Kategori Kursus: " << root->info.kategori << endl;
+        cout << "Durasi Kursus: " << root->info.durasi << endl;
+        cout << "Kuota Kursus: " << root->info.kuota << endl;
+        tampilKursus(root->right);
     }
 }
 address_kursus cariKursus(address_kursus root, string idKursus){

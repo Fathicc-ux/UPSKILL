@@ -37,26 +37,28 @@ void tampilPeserta(address_peserta root){
         tampilPeserta(root->right);
     }
 }
-void cariPeserta(address_peserta root, string cari, string jenis){
-    if(root != NULL){
+void cariPeserta(address_peserta root, string cari, string jenis, bool &ketemu){
+   if(root != NULL){
         if(jenis == "ID"){
             if(root->info.id_Peserta == cari){
-                cout<<"ID Peserta: "<<root->info.id_Peserta<<endl;
-                cout<<"Nama: "<<root->info.nama<<endl;
-                cout<<"Prodi: "<<root->info.prodi<<endl;
+                cout << "ID Peserta: " << root->info.id_Peserta << endl;
+                cout << "Nama: " << root->info.nama << endl;
+                cout << "Prodi: " << root->info.prodi << endl;
+                ketemu = true;
             }else if(cari < root->info.id_Peserta){
-                cariPeserta(root->left, cari, jenis);
+                cariPeserta(root->left, cari, jenis, ketemu);
             }else{
-                cariPeserta(root->right, cari, jenis);
+                cariPeserta(root->right, cari, jenis, ketemu);
             }
-        }else if (jenis == "Nama"){
-            if(root->info.id_Peserta == cari){
-                cout<<"ID Peserta: "<<root->info.nama<<endl;
-                cout<<"Nama: "<<root->info.nama<<endl;
-                cout<<"Prodi: "<<root->info.prodi<<endl;
+        }else if(jenis == "Nama"){
+            if(root->info.nama == cari){
+                cout << "ID Peserta: " << root->info.id_Peserta << endl;
+                cout << "Nama: " << root->info.nama << endl;
+                cout << "Prodi: " << root->info.prodi << endl;
+                ketemu = true;
             }
-            cariPeserta(root->left, cari, jenis);
-            cariPeserta(root->right, cari, jenis);
+            cariPeserta(root->left, cari, jenis, ketemu);
+            cariPeserta(root->right, cari, jenis, ketemu);
         }
     }
 }
@@ -68,15 +70,14 @@ void ubahPeserta(address_peserta root, string idPeserta, infotype_peserta newDat
             root->info.prodi = newData.prodi;
             root->info.username = newData.username;
 
-            cout<<"Data berhasil di ubah!"<<endl;
-        }
-        else if(idPeserta < root->info.id_Peserta){
+            cout << "Data peserta berhasil diubah!" << endl;
+        }else if(idPeserta < root->info.id_Peserta){
             ubahPeserta(root->left, idPeserta, newData);
         }else{
             ubahPeserta(root->right, idPeserta, newData);
         }
     }else{
-        cout<<"Data tidak ditemukan!"<<endl;
+        cout << "Peserta dengan ID tersebut tidak ditemukan!" << endl;
     }
 }
 void hapusPeserta(address_peserta &root, string idPeserta){
