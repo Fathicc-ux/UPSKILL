@@ -10,10 +10,12 @@ int main() {
 
     address_peserta rootPeserta;
     address_kursus rootKursus;
+    
 
     createBST(rootPeserta);
     createBST(rootKursus);
-
+    filePeserta(rootPeserta);
+    fileKursus(rootKursus);
     int pilihan;
 
     do {
@@ -325,48 +327,46 @@ int main() {
                         cout << "\nMasukkan ID Peserta: ";
                         cin >> idPeserta;
 
-                        tampilKursusPeserta(rootPeserta, idPeserta);
+                        tampilKursusPeserta(rootPeserta,rootKursus, idPeserta);
                     }
                     else if (pilihanInformasi == 2) {
                         string idKursus;
                         cout << "\nMasukkan ID Kursus: ";
                         cin >> idKursus;
 
-                        tampilPesertaKursus(rootKursus, idKursus);
+                        tampilPesertaKursus(rootKursus, rootPeserta, idKursus);
                     }
                     else if (pilihanInformasi == 3) {
                         int jumlah;
 
-                        jumlah = infoJumlahPeserta(rootPeserta);
+                        infoJumlahPeserta(rootPeserta);
 
-                        cout << "\nJumlah Peserta: " << jumlah << endl;
                     }
                     else if (pilihanInformasi == 4) {
                         int jumlah;
 
-                        jumlah = infoJumlahKursus(rootKursus);
+                        infoJumlahKursus(rootKursus);
 
-                        cout << "\nJumlah Kursus: " << jumlah << endl;
                     }
                     else if (pilihanInformasi == 5) {
                          if(rootKursus == NULL){
                             cout << "Belum ada data kursus!" << endl;
                         }else{
                             infoJumlahPendaftar(rootKursus);
-    }
+                        }
                     }
                     else if (pilihanInformasi != 0) {
                         cout << "Pilihan tidak valid!" << endl;
                     }
 
                 } while (pilihanInformasi != 0);
-            }
 
         }else if (pilihan == 5) {
             cout << "\nSelesai" << endl;
         } 
         else {
             cout << "\nPilihan tidak tersedia!" << endl;
+        }
         }while (pilihan != 5);
         return 0;
 }

@@ -34,4 +34,5 @@ void ubahPeserta(address_peserta root, string idPeserta, infotype_peserta newDat
 void hapusPeserta(address_peserta &root, string idPeserta);
 int hitungJumlahPeserta(address_peserta root);
 void dataPeserta(address_peserta &root);
+void filePeserta(address_peserta &root);
 #endif

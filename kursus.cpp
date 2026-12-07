@@ -1,4 +1,6 @@
 #include <iostream>
+#include <fstream>
+#include <sstream>
 #include "kursus.h"
 using namespace std;
 
@@ -36,6 +38,7 @@ void tampilKursus(address_kursus root){
         cout << "Kategori Kursus: " << root->info.kategori << endl;
         cout << "Durasi Kursus: " << root->info.durasi << endl;
         cout << "Kuota Kursus: " << root->info.kuota << endl;
+        cout<<"---------------"<<endl;
         tampilKursus(root->right);
     }
 }
@@ -127,4 +130,36 @@ int hitungJumlahKursus(address_kursus root){
         jumlah = 1 + hitungJumlahKursus(root->left) + hitungJumlahKursus(root->right);
     }
     return jumlah;
+}
+void fileKursus(address_kursus &root){
+    ifstream file("kursus.txt");
+    string baris;
+    infotype_kursus X;
+    int jumlah = 0;
+
+    if(file.is_open()){
+        while(getline(file, baris)){
+            if(baris != ""){
+                stringstream data(baris);
+                string durasi, kuota;
+
+                getline(data, X.id_Kursus, '|');
+                getline(data, X.nama_Kursus, '|');
+                getline(data, X.kategori, '|');
+                getline(data, durasi, '|');
+                getline(data, kuota);
+
+                X.durasi = stoi(durasi);
+                X.kuota = stoi(kuota);
+
+                tambahKursus(root, X);
+                jumlah++;
+            }
+        }
+
+        file.close();
+        cout << jumlah << " data kursus berhasil dimuat!" << endl;
+    }else{
+        cout << "File kursus.txt tidak ditemukan!" << endl;
+    }
 }

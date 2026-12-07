@@ -1,20 +1,20 @@
 P001|Nana|nana|nana@email.com|Informatika
-P002|Sisi|sisi|sisi@email.com|Informatika
-P003|Jaki|jaki|jaki@email.com|Informatika
-P004|Raka|raka|raka@email.com|Informatika
+P002|Sisi|sisi|sisi@email.com|Bisnis Digital
+P003|Jaki|jaki|jaki@email.com|Sistem Informasi
+P004|Raka|raka|raka@email.com|Bisnis Digital
 P005|Dina|dina|dina@email.com|Informatika
-P006|Bima|bima|bima@email.com|Informatika
+P006|Bima|bima|bima@email.com|Bisnis Digital
 P007|Alya|alya|alya@email.com|Informatika
 P008|Rizky|rizky|rizky@email.com|Informatika
-P009|Putri|putri|putri@email.com|Informatika
+P009|Putri|putri|putri@email.com|Bisnis Digital
 P010|Fajar|fajar|fajar@email.com|Informatika
-P011|Nadia|nadia|nadia@email.com|Informatika
-P012|Dimas|dimas|dimas@email.com|Informatika
-P013|Citra|citra|citra@email.com|Informatika
+P011|Nadia|nadia|nadia@email.com|Sistem Informasi
+P012|Dimas|dimas|dimas@email.com|Sistem Informasi
+P013|Citra|citra|citra@email.com|Sistem Informasi
 P014|Andi|andi|andi@email.com|Informatika
 P015|Maya|maya|maya@email.com|Informatika
-P016|Rendi|rendi|rendi@email.com|Informatika
+P016|Rendi|rendi|rendi@email.com|Sistem Informasi
 P017|Salsa|salsa|salsa@email.com|Informatika
-P018|Yoga|yoga|yoga@email.com|Informatika
+P018|Yoga|yoga|yoga@email.com|Sistem Informasi
 P019|Intan|intan|intan@email.com|Informatika
-P020|Dewi|dewi|dewi@email.com|Informatika
+P020|Dewi|dewi|dewi@email.com|Sistem Informasi

@@ -33,4 +33,5 @@ void ubahKursus(address_kursus root, string idKursus, infotype_kursus newData);
 void hapusKursus(address_kursus &root, string idKursus);
 void tampilKategori(address_kursus root, string kategori, bool &ketemu);
 int hitungJumlahKursus(address_kursus root);
+void fileKursus(address_kursus &root);
 #endif

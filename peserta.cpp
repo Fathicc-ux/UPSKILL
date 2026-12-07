@@ -1,6 +1,7 @@
 #include <iostream>
 #include "peserta.h"
 #include <fstream>
+#include <sstream>
 using namespace std;
 
 void createBST(address_peserta &root){
@@ -35,7 +36,9 @@ void tampilPeserta(address_peserta root){
         cout<<"ID Peserta: "<<root->info.id_Peserta<<endl;
         cout<<"Nama: "<<root->info.nama<<endl;
         cout<<"Prodi: "<<root->info.prodi<<endl;
+        cout<<"---------------"<<endl;
         tampilPeserta(root->right);
+        
     }
 }
 void cariPeserta(address_peserta root, string cari, string jenis, bool &ketemu){
@@ -124,17 +127,30 @@ int hitungJumlahPeserta(address_peserta root){
     }
     return jumlah;
 }
-void dataPeserta(address_peserta &root){
+void filePeserta(address_peserta &root){
     ifstream file("peserta.txt");
+    string baris;
+    infotype_peserta X;
+    int jumlah = 0;
+
     if(file.is_open()){
-        cout << "File berhasil dibuka!" << endl;
-        file.close();
-    }else{
-        cout << "File gagal dibuka!" << endl;
-    }
+        while(getline(file, baris)){
+            if(baris != ""){
+                stringstream data(baris);
+
+                getline(data, X.id_Peserta, '|');
+                getline(data, X.nama, '|');
+                getline(data, X.username, '|');
+                getline(data, X.email, '|');
+                getline(data, X.prodi);
+
+                tambahPeserta(root, X);
+                jumlah++;
+            }
         }
+
         file.close();
-        cout << " data peserta berhasil dimuat!" <<jumlah << endl;
+        cout << jumlah << " data peserta berhasil dimuat!" << endl;
     }else{
         cout << "File peserta.txt tidak ditemukan!" << endl;
     }
