@@ -150,7 +150,7 @@ void filePeserta(address_peserta &root){
         }
 
         file.close();
-        cout << jumlah << " data peserta berhasil dimuat!" << endl;
+        cout << jumlah << endl;
     }else{
         cout << "File peserta.txt tidak ditemukan!" << endl;
     }

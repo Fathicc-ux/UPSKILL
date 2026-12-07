@@ -10,8 +10,6 @@ int main() {
 
     address_peserta rootPeserta;
     address_kursus rootKursus;
-    
-
     createBST(rootPeserta);
     createBST(rootKursus);
     filePeserta(rootPeserta);

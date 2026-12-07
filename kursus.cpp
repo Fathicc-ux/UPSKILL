@@ -156,9 +156,8 @@ void fileKursus(address_kursus &root){
                 jumlah++;
             }
         }
-
         file.close();
-        cout << jumlah << " data kursus berhasil dimuat!" << endl;
+        cout << jumlah << endl;
     }else{
         cout << "File kursus.txt tidak ditemukan!" << endl;
     }
