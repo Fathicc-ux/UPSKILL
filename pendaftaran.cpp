@@ -68,7 +68,6 @@ void tampilPendaftaran(address_peserta rootPeserta){
         cout<<"ID Peserta: "<<R->info.idPeserta<<endl;
         cout<<"ID Kursus: "<<R->info.idKursus<<endl;
         cout<<"Tanggal daftar: "<<R->info.tanggalDaftar<<endl;
-        cout<<"Status daftar: "<<R->info.statusDaftar<<endl;
         cout<<"-----------------------------"<<endl;
         R = R->nextPeserta;
     }
