@@ -148,7 +148,6 @@ void filePeserta(address_peserta &root){
                 jumlah++;
             }
         }
-
         file.close();
         cout << jumlah << endl;
     }else{
