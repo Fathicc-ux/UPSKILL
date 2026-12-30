@@ -261,8 +261,6 @@ int main() {
                     cout << "Tanggal Daftar   : ";
                     cin >> X.tanggalDaftar;
 
-                    cout << "Status Pendaftaran: ";
-                    cin >> X.statusDaftar;
                     tambahPendaftaran(rootPeserta, rootKursus, X);
                 }
                 else if (pilihanPendaftaran == 2) {
