@@ -68,7 +68,8 @@ int main() {
                     cin >> X.email;
 
                     cout << "Prodi      : ";
-                    cin >> X.prodi;
+                    cin.ignore();
+                    getline(cin, X.prodi);
                     tambahPeserta(rootPeserta, X);
                 }else if (pilihanPeserta == "2") {
                     cout << "\n=== TAMPILKAN PESERTA ===" << endl;
@@ -113,7 +114,8 @@ int main() {
                     cin >> newData.email;
 
                     cout << "Prodi    : ";
-                    cin >> newData.prodi;
+                    cin.ignore();
+                    getline(cin, newData.prodi);
                     ubahPeserta(rootPeserta, idPeserta, newData);
                 }else if (pilihanPeserta == "5") {
                     cout << "\n=== HAPUS PESERTA ===" << endl;
